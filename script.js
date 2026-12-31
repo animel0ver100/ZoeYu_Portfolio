@@ -1,5 +1,5 @@
 const root = document.documentElement;
-const framed = window.self !== window.top; // true inside a desktop window
+const framed = window.self !== window.top; 
 
 function load(key) {
   try { return localStorage.getItem(key); } catch (error) { return null; }
@@ -18,10 +18,10 @@ if (framed) {
   const link = document.createElement("link");
   link.rel = "stylesheet";
   link.href = "framed.css";
-  // Added last so it wins over style.css
+  
   document.addEventListener("DOMContentLoaded", () => document.head.append(link));
 
-  // The desktop tells each window when the mode changes
+  
   window.addEventListener("message", (event) => {
     if (event.source === window.parent && typeof event.data.evil === "boolean") {
       root.classList.toggle("evil-mode", event.data.evil);
@@ -34,7 +34,7 @@ function tell(frame) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Outside links open in a new tab
+  
   document.querySelectorAll('a[href^="http"]').forEach((a) => (a.target = "_blank"));
 
   if (framed) return;
@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// The 18+ pop up, styled like the rest of the desktop
+
 function askAge(onYes) {
   if (document.getElementById("age-gate")) return;
 

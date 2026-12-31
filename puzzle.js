@@ -1,17 +1,15 @@
 const puzzle = document.getElementById("puzzle");
 const message = document.getElementById("puzzle-message");
 
-// Measurements of your images, in pixels.
-// x and y are where the square part of each piece begins.
-// Order: top left, top right, bottom left, bottom right
+
 const sizes = {
-  good: [ // face1.png to face4.png
+  good: [ 
     { w: 840,  h: 1056, x: 8,   y: 8 },
     { w: 1038, h: 1046, x: 240, y: 8 },
     { w: 826,  h: 826,  x: 8,   y: 29 },
     { w: 1048, h: 836,  x: 251, y: 39 },
   ],
-  evil: [ // evil1.png to evil4.png
+  evil: [ 
     { w: 824,  h: 1062, x: 8,   y: 8 },
     { w: 1064, h: 1064, x: 267, y: 8 },
     { w: 836,  h: 821,  x: 8,   y: 24 },
@@ -19,10 +17,10 @@ const sizes = {
   ],
 };
 
-// Where each corner of the finished puzzle is, in percent
+
 const corners = [[0.75, 0.75], [50, 0.75], [0.75, 50], [50, 50]];
 
-// Start every piece in the wrong corner
+
 const shift = 1 + Math.floor(Math.random() * 3);
 let placed = 0;
 
@@ -71,8 +69,7 @@ let placed = 0;
     start = null;
     piece.classList.remove("picked");
 
-    // Snap into place if it is close enough
-    // Snap into place if it is close enough
+   
     const [homeLeft, homeTop] = corners[i];
     if (Math.hypot(left - homeLeft, top - homeTop) < 22) {
       left = homeLeft;
@@ -101,7 +98,7 @@ function celebrate() {
 }
 
 function glare() {
-  // Ask the desktop to drop this window
+
   window.parent.postMessage({ drop: true }, "*");
 }
 
@@ -118,7 +115,7 @@ function confetti() {
     bit.style.background = colors[n % colors.length];
     document.body.append(bit);
 
-    // Burst outwards, then drift down
+   
     const angle = Math.random() * Math.PI * 2;
     const distance = 100 + Math.random() * 180;
     const x = Math.cos(angle) * distance;
@@ -134,7 +131,7 @@ function confetti() {
   }
 }
 
-  // Start the puzzle over when the mode changes
+  
 let wasEvil = document.documentElement.classList.contains("evil-mode");
 
 new MutationObserver(() => {

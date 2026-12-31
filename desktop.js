@@ -33,7 +33,7 @@ windows.forEach((win, i) => {
   const close = win.querySelector('[aria-label="Close"]');
   let start = null;
 
-  // Each window opens a little lower and further right
+ 
   win.style.left = `${180 + i * 30}px`;
   win.style.top = `${20 + i * 22}px`;
 
@@ -57,7 +57,7 @@ windows.forEach((win, i) => {
   bar.addEventListener("pointercancel", () => (start = null));
 });
 
-// Clicking inside a page also brings its window forward
+
 window.addEventListener("blur", () => {
   setTimeout(() => {
     if (document.activeElement.tagName === "IFRAME") {
@@ -66,7 +66,7 @@ window.addEventListener("blur", () => {
   });
 });
 
-// The puzzle asks the whole desktop to flash in evil mode
+
 window.addEventListener("message", (event) => {
   const eyes = event.data.flare;
   if (!eyes) return;
@@ -89,7 +89,7 @@ function tick() {
 tick();
 setInterval(tick, 10000);
 
-// Solving the evil puzzle drops the window to the floor
+
 window.addEventListener("message", (event) => {
   if (!event.data.drop) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -116,7 +116,6 @@ window.addEventListener("message", (event) => {
     { offset: 1,    transform: at(floor) },
   ], { duration: 1800, fill: "forwards" });
 
-  // Leave the window lying on the floor
   fallAnimation.onfinish = () => {
     win.style.top = `${win.offsetTop + floor}px`;
     fallAnimation.cancel();

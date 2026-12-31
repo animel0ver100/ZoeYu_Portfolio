@@ -118,7 +118,7 @@ main > :nth-child(3) { animation-delay: 0.3s; }
 
   
 }
-/* Good mode: moving pastel stripes */
+
 :root:not(.evil-mode) {
   --background: #fff0f5;
   --text: #3a2440;
@@ -149,7 +149,7 @@ main > :nth-child(3) { animation-delay: 0.3s; }
 @media (prefers-reduced-motion: reduce) {
   :root:not(.evil-mode) body { animation: none; }
 }
-/* Evil mode: black with crawling red and teal slashes */
+
 :root.evil-mode {
   --background: #080305;
   --text: #f0e4e6;
@@ -179,13 +179,13 @@ main > :nth-child(3) { animation-delay: 0.3s; }
   .evil-mode body { animation: none; }
 }
 @media (min-width: 601px) {
-  /* All windows */
+  
   .window {
     width: min(800px, calc(100vw - 240px));
     height: min(720px, calc(100dvh - 160px));
   }
 
-  /* Just the games window */
+
   #games {
     width: min(1100px, calc(100vw - 240px));
     height: calc(100dvh - 90px);
