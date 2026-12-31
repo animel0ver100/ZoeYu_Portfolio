@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zoe Yu Portfolio</title>
+  <link rel="stylesheet" href="https://unpkg.com/98.css@0.1.21/dist/98.css">
+  <link rel="stylesheet" href="desktop.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <nav class="icons">
+    <button data-open="games"><span>🎮</span>games.exe</button>
+    <button data-open="art"><span>🎨</span>art</button>
+    <button data-open="about"><span>💗</span>about_me.exe</button>
+    <button data-open="contact"><span>💌</span>talk to me</button>
+    <button data-open="welcome"><span>📝</span>readme.txt</button>
+  </nav>
+
+  <section class="window open" id="welcome">
+    <div class="title-bar">
+      <div class="title-bar-text">readme.txt</div>
+      <div class="title-bar-controls"><button aria-label="Close"></button></div>
+    </div>
+    <div class="window-body">
+      <h1><span class="good">heyyy, i'm</span><span class="evil">EVIL MODE?! my name is</span> <span class="accent">zoe!! aka do11mak3r</span></h1>
+      <p> 2d character artist, narrative designer, programmer
+      <p><span class="good">beware of my</span><span class="evil">surrender to my</span> <a href="#" data-open="games">games</a>...</p>
+      <p><span class="good">for you will learn alllll</span><span class="evil">and you will never forget what you learn</span> <a href="#" data-open="about">about me</a> &gt;:)</p>
+      <p>see my <a href="#" data-open="art">art</a> or <a href="#" data-open="contact">talk to me</a></p>
+    </div>
+  </section>
+
+  <section class="window" id="games">
+    <div class="title-bar">
+      <div class="title-bar-text">games.exe</div>
+      <div class="title-bar-controls"><button aria-label="Close"></button></div>
+    </div>
+    <iframe title="games" data-src="games.html"></iframe>
+  </section>
+
+  <section class="window" id="art">
+    <div class="title-bar">
+      <div class="title-bar-text">art</div>
+      <div class="title-bar-controls"><button aria-label="Close"></button></div>
+    </div>
+    <iframe title="art" data-src="art.html"></iframe>
+  </section>
+
+  <section class="window" id="about">
+    <div class="title-bar">
+      <div class="title-bar-text">about_me.exe</div>
+      <div class="title-bar-controls"><button aria-label="Close"></button></div>
+    </div>
+    <iframe title="about me" data-src="about.html"></iframe>
+  </section>
+
+  <section class="window" id="contact">
+    <div class="title-bar">
+      <div class="title-bar-text">talk to me</div>
+      <div class="title-bar-controls"><button aria-label="Close"></button></div>
+    </div>
+    <iframe title="contact" data-src="contact.html"></iframe>
+  </section>
+
+  <div class="start-menu" id="start-menu" hidden>
+    <button data-open="games">games</button>
+    <button data-open="art">art</button>
+    <button data-open="about">about me</button>
+    <button data-open="contact">talk to me</button>
+  </div>
+
+  <footer class="taskbar">
+    <button id="start" type="button">♡ start</button>
+    <button id="evil-button" type="button"><span class="good">evil mode</span><span class="evil">im scared take me back</span></button>
+    <span id="clock"></span>
+  </footer>
+
+  <script src="desktop.js"></script>
+</body>
+</html>

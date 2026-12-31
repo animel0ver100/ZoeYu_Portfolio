@@ -1,0 +1,10 @@
+/* How your pages look inside a desktop window */
+.framed #evil-button,
+.framed a[href="index.html"] { display: none; }
+
+:root.framed { --text: #2d2433; --accent: #b8145a; }
+:root.framed.evil-mode { --text: #f0e4e6; --accent: #ff4a5c; }
+
+:root.framed body { display: block; background: #fff5f9; color: var(--text); font-size: 1.05rem; animation: none; }
+:root.framed.evil-mode body { background: #0b0305; }
+:root.framed main { margin: 0 auto; padding: 1rem 1.5rem; background: none; border: 0; box-shadow: none; }

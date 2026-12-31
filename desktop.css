@@ -1,0 +1,117 @@
+:root {
+  --text: #2d2433;
+  --accent: #b8145a;
+  --bar: linear-gradient(90deg, #e8619a, #5b8fd6);
+}
+
+:root.evil-mode {
+  --text: #f0e4e6;
+  --accent: #ff4a5c;
+  --bar: linear-gradient(90deg, #12000a, #b00020);
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--text);
+  /* Good mode wallpaper: your moving stripes */
+  background: linear-gradient(45deg,
+    #ffc4d8 0 16.66%, #ffffff 16.66% 33.33%, #c4efff 33.33% 50%,
+    #ffc4d8 50% 66.66%, #ffffff 66.66% 83.33%, #c4efff 83.33% 100%) 0 0 / 240px 240px;
+  animation: stripes 6s linear infinite;
+}
+
+@keyframes stripes { to { background-position: 240px -240px; } }
+
+.evil-mode body { background: #080305; animation: none; }
+
+.evil, .evil-mode .good { display: none; }
+.evil-mode .evil { display: inline; }
+
+/* Desktop icons */
+.icons { display: flex; flex-direction: column; flex-wrap: wrap; gap: 12px; padding: 12px; height: calc(100% - 70px); align-content: flex-start; }
+.icons button {
+  width: 110px; min-height: 80px; padding: 6px;
+  background: rgba(255, 255, 255, 0.85); box-shadow: none; border-radius: 6px;
+  color: #2d2433; font-size: 13px;
+}
+.icons button:active { box-shadow: none; }
+.icons span { display: block; font-size: 34px; }
+.evil-mode .icons button { background: #160609; color: #f0e4e6; box-shadow: 0 0 10px #c40024; text-shadow: none; }
+
+/* Windows */
+.window {
+  display: none;
+  position: absolute;
+  flex-direction: column;
+  width: min(640px, calc(100vw - 16px));
+  height: min(620px, calc(100dvh - 160px));
+}
+.window.open { display: flex; }
+.title-bar, .title-bar.inactive { background: var(--bar); cursor: move; touch-action: none; }
+.window iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: white; }
+.window-body { flex: 1; overflow: auto; padding: 8px 16px; font-size: 16px; }
+.window-body h1 { font-size: 26px; }
+.window-body p { font-size: 16px; line-height: 1.6; }
+.accent, .window-body a { color: var(--accent); }
+
+.evil-mode .window { background: #1c0a0e; box-shadow: 0 0 24px #c40024; }
+.evil-mode .window iframe { background: #0b0305; }
+
+/* Taskbar and start menu */
+.taskbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9000;
+  display: flex; align-items: center; gap: 6px; padding: 5px;
+  background: #c0c0c0; border-top: 2px solid white;
+}
+#clock { margin-left: auto; padding: 4px 8px; color: #222; }
+.start-menu { position: fixed; left: 4px; bottom: 36px; z-index: 9001; display: flex; flex-direction: column; gap: 2px; padding: 4px; background: #c0c0c0; border: 2px outset white; }
+.start-menu[hidden] { display: none; }
+.evil-mode .taskbar, .evil-mode .start-menu { background: #2a0a10; border-color: #c40024; }
+.evil-mode #clock { color: #f0e4e6; }
+
+@media (max-width: 600px) {
+  .window { left: 8px !important; }
+}
+
+/* The evil mode laser glare */
+.flare {
+  position: fixed; inset: 0; z-index: 10000; pointer-events: none;
+  background:
+    radial-gradient(circle at var(--left-eye) var(--eyes), white 3%, #ff8a8a 8%, transparent 30%),
+    radial-gradient(circle at var(--right-eye) var(--eyes), white 3%, #ff8a8a 8%, transparent 30%),
+    linear-gradient(transparent calc(var(--eyes) - 60px), #ff2a2a calc(var(--eyes) - 15px), white var(--eyes), #ff2a2a calc(var(--eyes) + 15px), transparent calc(var(--eyes) + 60px)),
+    radial-gradient(circle at 50% var(--eyes), white 20%, #ffd0d8 50%, #ff2a6a);
+  animation: blind 3s ease-out both;
+}
+@keyframes blind { 0% { opacity: 0; } 8%, 45% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+  .flare { display: none; }
+}
+:root:not(.evil-mode) body {
+  background:
+    url("images/normal_bg.png") center / cover no-repeat,
+    linear-gradient(45deg,
+      #ffc4d8 0 16.66%, #ffffff 16.66% 33.33%, #c4efff 33.33% 50%,
+      #ffc4d8 50% 66.66%, #ffffff 66.66% 83.33%, #c4efff 83.33% 100%) 0 0 / 240px 240px;
+  animation: overlay-stripes 6s linear infinite;
+}
+
+@keyframes overlay-stripes {
+  to { background-position: center, 240px -240px; }
+}
+.evil-mode body {
+  background: url("images/evil_bg.png") center / cover no-repeat, #080305;
+  animation: none;
+}
+
+/* 18+ pop up */
+#age-gate { position: fixed; inset: 0; z-index: 20000; display: grid; place-items: center; background: rgba(0, 0, 0, 0.45); }
+#age-gate .window { display: block; position: static; width: min(320px, calc(100vw - 32px)); height: auto; }
+#age-gate .title-bar { cursor: default; }
+#age-gate .window-body { text-align: center; }
+#age-gate .choices { display: flex; justify-content: center; gap: 12px; padding-bottom: 8px; }
