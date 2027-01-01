@@ -97,12 +97,12 @@ body {
     url("images/normal_bg.png") center / cover no-repeat,
     linear-gradient(45deg,
       #ffc4d8 0 16.66%, #ffffff 16.66% 33.33%, #c4efff 33.33% 50%,
-      #ffc4d8 50% 66.66%, #ffffff 66.66% 83.33%, #c4efff 83.33% 100%) 0 0 / 240px 240px;
-  animation: overlay-stripes 6s linear infinite;
+      #ffc4d8 50% 66.66%, #ffffff 66.66% 83.33%, #c4efff 83.33% 100%) 0 0 / 360px 360px;
+  animation: overlay-stripes 15s linear infinite;
 }
 
 @keyframes overlay-stripes {
-  to { background-position: center, 240px -240px; }
+  to { background-position: center, -720px 720px; }
 }
 .evil-mode body {
   background: url("images/evil_bg.png") center / cover no-repeat, #080305;
