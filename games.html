@@ -20,6 +20,7 @@
         <img src="images/sylvia.png" alt="Sylvia's Onus">
         <p>Every year on the 10th of March, Detective Sylvia is haunted by the ghost of a little girl she longs to forget. This year, however, is different. With a few added inches and brighter, pinker eyes, her sweetheart has returned to deliver the very punishment Sylvia deserves.</p>
         <a class="btn98" href="https://do11mak3r.itch.io/sylvias-onus-prologue">▶ play</a>
+        <a class="btn98" href="#" id="learn-sylvia">learn more</a>
       </fieldset>
       <fieldset>
         <legend>Puppies &amp; Kittens</legend>
@@ -73,5 +74,11 @@
     <p><a href="https://drive.google.com/file/d/1Q0n3HiA4t0KAU337gaV72qI0ZUCTJSEd/view">rough portfolio file</a> · <a href="https://drive.google.com/drive/folders/1pXkN_4TCmfw3_-CXiEs5IaUysOTmrFEQ">folder</a></p>
     <p><a href="index.html"><span class="good">back home</span><span class="evil">escape</span></a></p>
   </main>
+  <script>
+    document.getElementById("learn-sylvia").addEventListener("click", (event) => {
+      event.preventDefault();
+      window.parent.postMessage({ sylvia: true }, "*");
+    });
+  </script>
 </body>
 </html>

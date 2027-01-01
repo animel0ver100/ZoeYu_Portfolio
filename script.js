@@ -42,7 +42,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const frames = document.querySelectorAll("iframe");
   frames.forEach((frame) => frame.addEventListener("load", () => tell(frame)));
 
-    function setMode(evil) {
+  window.setMode = setMode;
+
+  function setMode(evil) {
     root.classList.toggle("evil-mode", evil);
     save("evil", evil ? "yes" : "no");
     frames.forEach(tell);
@@ -63,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-function askAge(onYes) {
+function askAge(onYes, question = "⚠️ are you 18 or older?") {
   if (document.getElementById("age-gate")) return;
 
   const gate = document.createElement("div");
@@ -75,7 +77,7 @@ function askAge(onYes) {
         <div class="title-bar-controls"><button type="button" aria-label="Close" data-no></button></div>
       </div>
       <div class="window-body">
-        <p>⚠️ are you 18 or older?</p>
+        <p>${question}</p>
         <div class="choices">
           <button type="button" data-yes>yes</button>
           <button type="button" data-no>no</button>
