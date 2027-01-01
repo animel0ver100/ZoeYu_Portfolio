@@ -167,7 +167,7 @@ main > :nth-child(3) { animation-delay: 0.3s; }
 }
 
 .evil-mode h1,
-
+.evil-mode h2 { text-shadow: -3px 0 #ff1f3d; }
 
 .evil-mode #evil-button { background: #080305; }
 
@@ -177,19 +177,6 @@ main > :nth-child(3) { animation-delay: 0.3s; }
 
 @media (prefers-reduced-motion: reduce) {
   .evil-mode body { animation: none; }
-}
-@media (min-width: 601px) {
-  
-  .window {
-    width: min(800px, calc(100vw - 240px));
-    height: min(720px, calc(100dvh - 160px));
-  }
-
-
-  #games {
-    width: min(1100px, calc(100vw - 240px));
-    height: calc(100dvh - 90px);
-  }
 }
 .beams {
   position: fixed;

@@ -1,0 +1,23 @@
+/* 98.css touches for the games, contact and about pages */
+h1 { font-size: 2rem; }
+h2 { font-size: 1.4rem; }
+
+a.btn98, a.btn98:visited { display: inline-block; min-width: 90px; margin: 4px; padding: 7px 14px; text-align: center; text-decoration: none; font: 14px "Pixelated MS Sans Serif", Arial, sans-serif; color: #222; background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf; }
+a.btn98:hover, a.btn98:focus-visible { background: #ffc4d8; color: #222; }
+a.btn98:active { box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey; }
+.evil-mode a.btn98, .evil-mode a.btn98:visited { background: #2a0a10; color: #f0e4e6; box-shadow: inset 0 0 0 1px #c40024; }
+.evil-mode a.btn98:hover, .evil-mode a.btn98:focus-visible { background: #c40024; color: white; }
+
+fieldset { margin: 0 0 16px; padding: 12px; min-width: 0; }
+fieldset img { display: block; max-width: 100%; height: auto; margin: 0 auto 8px; }
+legend { font-weight: bold; background: #fff5f9; color: var(--text); }
+.evil-mode legend { background: #0b0305; }
+
+ul.tree-view { color: #222; font-size: 1rem; line-height: 1.6; }
+.evil-mode ul.tree-view { background: #160609; color: #f0e4e6; }
+
+/* games page fills the whole window */
+main.wide { box-sizing: border-box; width: 90%; max-width: none; padding-left: 1rem; padding-right: 1rem; }
+:root.framed main.wide { padding-left: 1rem; padding-right: 1rem; }
+main.wide fieldset img { width: 100%; }

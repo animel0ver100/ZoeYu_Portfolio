@@ -115,3 +115,27 @@ body {
 #age-gate .title-bar { cursor: default; }
 #age-gate .window-body { text-align: center; }
 #age-gate .choices { display: flex; justify-content: center; gap: 12px; padding-bottom: 8px; }
+
+/* bigger windows on computers */
+@media (min-width: 601px) {
+  
+  .window {
+    width: min(800px, calc(100vw - 240px));
+    height: min(720px, calc(100dvh - 160px));
+  }
+
+
+  #games {
+    width: min(1100px, calc(100vw - 240px));
+    height: calc(100dvh - 90px);
+  }
+
+   #welcome {
+    width: min(600px, calc(100vw - 240px));
+    height: min(400px, calc(100dvh - 160px));
+  }
+    #contact {
+    width: min(670px, calc(100vw - 240px));
+    height: min(350px, calc(100dvh - 160px));
+  }
+}

@@ -1,0 +1,78 @@
+.icons button,
+.icons button:not(:disabled):active { background: transparent; box-shadow: none; }
+.icons button { text-shadow: 0 0 4px white, 0 0 4px white; }
+
+
+.evil-mode .icons button,
+.evil-mode .icons button:not(:disabled):active {
+  background: radial-gradient(closest-side, rgba(255, 0, 50, 0.75), rgba(255, 0, 50, 0.3) 60%, transparent);
+  box-shadow: none;
+  text-shadow: 0 0 4px black, 0 0 4px black;
+}
+
+
+#noise { display: none; position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.03; image-rendering: pixelated; pointer-events: none; }
+.evil-mode #noise { display: block; }
+
+
+.vinyl { width: 40px; height: 40px; vertical-align: middle; }
+.playing .vinyl { animation: spin 2s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+
+#music.window { width: min(340px, calc(100vw - 16px)); height: min(480px, calc(100dvh - 60px)); }
+#music .window-body { text-align: center; }
+#music .deck .vinyl { width: 120px; height: 120px; }
+#track-name { margin: 6px 0; color: #222; font-weight: bold; }
+#seek { width: 100%; }
+.controls { display: flex; justify-content: center; gap: 6px; margin: 8px 0; }
+.volume { display: flex; justify-content: center; align-items: center; gap: 8px; color: #222; }
+#tracks { text-align: left; padding-left: 24px; color: #222; }
+#tracks button { width: 100%; text-align: left; margin-bottom: 3px; }
+#tracks .current button { font-weight: bold; background: #ffc4d8; }
+
+.evil-mode #track-name, .evil-mode .volume, .evil-mode #tracks { color: #f0e4e6; }
+.evil-mode #tracks .current button { background: #ff6b7d; }
+
+
+#now-playing { display: flex; align-items: center; gap: 6px; }
+#now-playing[hidden] { display: none; }
+#now-playing .vinyl { width: 16px; height: 16px; }
+
+@media (prefers-reduced-motion: reduce) { .playing .vinyl { animation: none; } }
+
+
+#writing .window-body { display: flex; flex-direction: column; gap: 6px; padding: 6px; overflow: hidden; }
+.toolbar { display: flex; align-items: center; gap: 8px; color: #222; }
+.files { flex: 1; min-height: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; padding: 10px; background: white; }
+.files button, .files button:not(:disabled):active { width: 110px; min-height: 76px; background: transparent; box-shadow: none; text-shadow: none; color: #222; }
+.files button:hover, .files button:focus-visible { background: #ffc4d8; }
+.files span { display: block; font-size: 34px; }
+.page { flex: 1; min-height: 0; overflow: auto; padding: 10px 14px; background: white; color: #222; white-space: pre-wrap; font: 15px/1.6 "Courier New", monospace; user-select: text; }
+.files[hidden], .page[hidden] { display: none; }
+.evil-mode .toolbar { color: #f0e4e6; }
+.evil-mode .files, .evil-mode .page { background: #0b0305; color: #f0e4e6; }
+.evil-mode .files button { color: #f0e4e6; }
+.evil-mode .files button:hover, .evil-mode .files button:focus-visible { background: #4a0a16; }
+
+
+.icons span img { display: block; width: 40px; height: 40px; margin: 0 auto 4px; image-rendering: pixelated; pointer-events: none; }
+
+
+:root.evil-mode:not(.framed) body {
+
+  background:
+    url("images/evil_bg.png") center / cover no-repeat,
+    linear-gradient(rgba(8, 3, 5, 0.85), rgba(8, 3, 5, 0.85)),
+    url("images/Tiles.png") 0 0 / 128px repeat,
+    #080305;
+  image-rendering: pixelated;
+  animation: tile-drift 24s linear infinite;
+}
+@keyframes tile-drift { to { background-position: center, 0 0, 128px 128px; } }
+@media (prefers-reduced-motion: reduce) { :root.evil-mode:not(.framed) body { animation: none; } }
+
+
+:root:not(.evil-mode) .taskbar #evil-button { font-weight: bold; color: #b00020; animation: tempt 1.6s ease-in-out infinite; }
+@keyframes tempt { 50% { background: #ff8fa3; } }
+@media (prefers-reduced-motion: reduce) { :root:not(.evil-mode) .taskbar #evil-button { animation: none; background: #ff8fa3; } }

@@ -1,4 +1,4 @@
-
+@import url("look.css");
 .framed #evil-button,
 .framed a[href="index.html"] { display: none; }
 

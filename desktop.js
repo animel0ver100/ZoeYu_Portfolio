@@ -34,8 +34,8 @@ windows.forEach((win, i) => {
   let start = null;
 
  
-  win.style.left = `${180 + i * 30}px`;
-  win.style.top = `${20 + i * 22}px`;
+  win.style.left = `${180 + (i % 8) * 30}px`;
+  win.style.top = `${20 + (i % 8) * 22}px`;
 
   close.addEventListener("click", () => win.classList.remove("open"));
   win.addEventListener("pointerdown", () => bringForward(win));
@@ -120,4 +120,47 @@ window.addEventListener("message", (event) => {
     win.style.top = `${win.offsetTop + floor}px`;
     fallAnimation.cancel();
   };
+});
+
+/* ---------- draggable desktop icons ---------- */
+document.querySelectorAll(".icons button").forEach((icon) => {
+  let start = null;
+  let dragged = false;
+  let x = 0;
+  let y = 0;
+  icon.style.touchAction = "none"; // lets fingers drag it on phones
+
+  icon.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    icon.setPointerCapture(event.pointerId);
+    const box = icon.getBoundingClientRect();
+    const floor = document.querySelector(".taskbar").getBoundingClientRect().top;
+    dragged = false;
+    start = {
+      mouseX: event.clientX, mouseY: event.clientY, x, y,
+      // how far it can move before leaving the screen
+      minX: x + 12 - box.left, maxX: x + innerWidth - 12 - box.right,
+      minY: y + 28 - box.top, maxY: y + floor - box.bottom,
+    };
+  });
+
+  icon.addEventListener("pointermove", (event) => {
+    if (!start) return;
+    const movedX = event.clientX - start.mouseX;
+    const movedY = event.clientY - start.mouseY;
+    if (Math.hypot(movedX, movedY) > 5) dragged = true; // tiny wobbles still count as a click
+    if (!dragged) return;
+    x = Math.min(Math.max(start.x + movedX, start.minX), start.maxX);
+    y = Math.min(Math.max(start.y + movedY, start.minY), start.maxY);
+    icon.style.translate = `${x}px ${y}px`;
+  });
+
+  icon.addEventListener("pointerup", () => (start = null));
+  icon.addEventListener("pointercancel", () => (start = null));
+
+  // don't open the window if you were only dragging
+  icon.addEventListener("click", (event) => {
+    if (dragged && event.detail > 0) event.stopImmediatePropagation();
+    dragged = false;
+  }, true);
 });
