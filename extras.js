@@ -7,14 +7,7 @@ const playlist = [
 (() => {
 
 
-const vinyl = `<svg class="vinyl" viewBox="0 0 40 40" aria-hidden="true">
-  <circle cx="20" cy="20" r="19" fill="#17131a"/>
-  <circle cx="20" cy="20" r="15" fill="none" stroke="#4a4450"/>
-  <circle cx="20" cy="20" r="11.5" fill="none" stroke="#4a4450"/>
-  <circle cx="20" cy="20" r="7.5" fill="#ff6fa5"/>
-  <path d="M20 14a6 6 0 0 1 6 6" fill="none" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="20" cy="20" r="1.8" fill="#fff"/>
-</svg>`;
+const vinyl = `<span class="vinyl" aria-hidden="true"></span>`; // drawn in extras.css
 
 
 document.querySelector(".icons").insertAdjacentHTML("beforeend",
